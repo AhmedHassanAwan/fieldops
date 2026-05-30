@@ -6,6 +6,8 @@ import morgan from "morgan";
 
 import authRoutes from "./routes/authRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
+import jobRoutes from "./routes/jobRoutes.js";
+import clientRoutes from "./routes/clientRoutes.js";
 
 dotenv.config();
 
@@ -18,6 +20,10 @@ app.use(morgan("dev"));
 
 app.use("/api/auth", authRoutes);
 app.use("/api/user", userRoutes);
+app.use("/api/jobs", jobRoutes);
+app.use("/api/clients", clientRoutes);
+
+
 
 app.get("/", (req, res) => {
   res.send("FieldOps API Running...");
